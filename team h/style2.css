@@ -1,0 +1,102 @@
+:root {
+    --bg-window: #ffffff;
+    --bg-sidebar: #f3f3f3;
+    --bg-tab: #ebebeb;
+    --text-main: #1b1b1b;
+    --accent-blue: #0078d4;
+    --border: #e5e5e5;
+    --hover-gray: #eaeaea;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+body { 
+    background: #d6dbe9; 
+    height: 100vh; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+}
+
+.explorer-app {
+    width: 1000px; 
+    height: 600px;
+    background: var(--bg-window);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex; 
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+/* Tabs */
+.tab-bar { display: flex; background: var(--bg-tab); padding-top: 5px; padding-left: 10px; }
+.tab { 
+    background: var(--bg-window); padding: 8px 15px; 
+    border-radius: 8px 8px 0 0; display: flex; align-items: center; gap: 10px;
+    font-size: 12px; min-width: 160px;
+}
+.tab.active { border: 1px solid var(--border); border-bottom: none; }
+.close-tab { font-size: 10px; margin-left: auto; cursor: pointer; }
+.add-tab { padding: 8px 12px; font-size: 14px; cursor: pointer; color: #555; }
+
+/* Command Bar */
+.command-bar { 
+    display: flex; align-items: center; padding: 8px 15px; 
+    border-bottom: 1px solid var(--border); gap: 15px;
+}
+.cmd-btn { font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 4px 8px; border-radius: 4px; }
+.cmd-btn:hover { background: var(--hover-gray); }
+.cmd-icon { font-size: 18px; color: #444; cursor: pointer; padding: 5px; border-radius: 4px; }
+.cmd-icon:hover { background: var(--hover-gray); }
+.divider { width: 1px; height: 20px; background: var(--border); }
+.dots-menu { margin-left: auto; }
+
+/* Address Bar */
+.address-row { display: flex; padding: 10px 15px; gap: 15px; align-items: center; }
+.history-nav i { color: #555; font-size: 16px; margin-right: 5px; cursor: pointer; }
+.breadcrumb { 
+    flex: 1; border: 1px solid var(--border); padding: 6px 12px; 
+    border-radius: 4px; font-size: 13px; display: flex; align-items: center; gap: 8px;
+    background: #fafafa;
+}
+.search-box { 
+    width: 250px; border: 1px solid var(--border); padding: 6px 10px; 
+    border-radius: 4px; display: flex; justify-content: space-between; align-items: center;
+}
+.search-box input { background: none; border: none; outline: none; font-size: 12px; width: 90%; }
+
+/* Main Section */
+.main-container { display: flex; flex: 1; overflow: hidden; }
+.sidebar { width: 220px; background: var(--bg-sidebar); border-right: 1px solid var(--border); padding: 10px 5px; }
+.nav-item { 
+    padding: 7px 15px; font-size: 13px; display: flex; align-items: center; gap: 12px; 
+    border-radius: 4px; cursor: pointer; color: #444; margin-bottom: 1px;
+}
+.nav-item i { font-size: 18px; color: var(--accent-blue); }
+.nav-item.active { background: #e5e5e5; color: #000; font-weight: 500; }
+.pin { font-size: 12px !important; color: #777 !important; margin-left: auto; transform: rotate(45deg); }
+
+/* Grid */
+.content-grid { flex: 1; padding: 30px; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 25px; align-content: start; }
+.folder { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; text-align: center; padding: 10px; border-radius: 4px; transition: background 0.1s; }
+.folder:hover { background: rgba(0, 120, 212, 0.08); outline: 1px solid rgba(0, 120, 212, 0.2); }
+
+.folder-icon-wrapper { position: relative; }
+.folder i.ph-folder { font-size: 4.5rem; color: #ffd04b; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); }
+
+.status-check-bg {
+    position: absolute; bottom: 10px; left: 0; 
+    background: white; border-radius: 50%; width: 16px; height: 16px;
+    display: flex; align-items: center; justify-content: center;
+}
+.status-check-bg i { color: #28a745; font-size: 14px; }
+
+.folder span { font-size: 12px; color: var(--text-main); font-weight: 400; }
+
+.footer-status { 
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; padding: 6px 15px; border-top: 1px solid var(--border); color: #666; 
+}
+.footer-right i { margin-left: 10px; font-size: 14px; cursor: pointer; }

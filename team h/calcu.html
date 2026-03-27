@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 11 Calculator - Light</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+<div class="calc-window">
+    <div class="header">
+        <div class="header-left">
+            <span class="menu-icon">≡</span>
+            <span class="title">Standard</span>
+            <span class="keep-on-top">◱</span>
+        </div>
+    </div>
+
+    <div class="display">
+        <div class="history-line" id="history"></div>
+        <div class="main-number" id="display">0</div>
+    </div>
+
+    <div class="memory-bar">
+        <span>MC</span><span>MR</span><span>M+</span><span>M-</span><span>MS</span>
+    </div>
+
+    <div class="keypad">
+        <button class="btn secondary" onclick="setOp('%')">%</button>
+        <button class="btn secondary" onclick="clearEntry()">CE</button>
+        <button class="btn secondary" onclick="clearAll()">C</button>
+        <button class="btn secondary" onclick="backspace()">⌫</button>
+
+        <button class="btn secondary">1/x</button>
+        <button class="btn secondary">x²</button>
+        <button class="btn secondary">²√x</button>
+        <button class="btn secondary" onclick="setOp('÷')">÷</button>
+
+        <button class="btn number" onclick="pressNum('7')">7</button>
+        <button class="btn number" onclick="pressNum('8')">8</button>
+        <button class="btn number" onclick="pressNum('9')">9</button>
+        <button class="btn secondary" onclick="setOp('×')">×</button>
+
+        <button class="btn number" onclick="pressNum('4')">4</button>
+        <button class="btn number" onclick="pressNum('5')">5</button>
+        <button class="btn number" onclick="pressNum('6')">6</button>
+        <button class="btn secondary" onclick="setOp('-')">−</button>
+
+        <button class="btn number" onclick="pressNum('1')">1</button>
+        <button class="btn number" onclick="pressNum('2')">2</button>
+        <button class="btn number" onclick="pressNum('3')">3</button>
+        <button class="btn secondary" onclick="setOp('+')">+</button>
+
+        <button class="btn number">+/-</button>
+        <button class="btn number" onclick="pressNum('0')">0</button>
+        <button class="btn number" onclick="pressNum('.')">.</button>
+        <button class="btn equal-btn" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script src="script1.js"></script>
+</body>
+</html>

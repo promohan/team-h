@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pictures - File Explorer</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        :root { --bg: #ffffff; --sidebar: #f3f3f3; --border: #e5e5e5; --accent: #0078d4; }
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; display: flex; flex-direction: column; height: 100vh; background: var(--bg); }
+        .tool-bar { display: flex; align-items: center; padding: 8px 15px; border-bottom: 1px solid var(--border); gap: 15px; font-size: 13px; }
+        .address-bar { display: flex; align-items: center; padding: 10px 15px; gap: 10px; border-bottom: 1px solid var(--border); }
+        .path { flex: 1; border: 1px solid var(--border); padding: 5px 12px; border-radius: 4px; font-size: 12px; background: #fafafa; }
+        .container { display: flex; flex: 1; overflow: hidden; }
+        .sidebar { width: 220px; background: var(--sidebar); border-right: 1px solid var(--border); padding: 10px 0; }
+        .nav-item { padding: 6px 20px; font-size: 13px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .nav-item:hover { background: #e5e5e5; }
+        .nav-item.active { background: #e5e5e5; font-weight: 600; }
+        .nav-item i { color: var(--accent); font-size: 18px; }
+        .content { flex: 1; padding: 30px; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 20px; align-content: start; }
+        .folder { text-align: center; cursor: pointer; padding: 10px; border-radius: 4px; transition: 0.1s; }
+        .folder:hover { background: rgba(0, 120, 212, 0.05); outline: 1px solid rgba(0, 120, 212, 0.1); }
+        .icon-box { position: relative; display: inline-block; }
+        .icon-box i.ph-folder { font-size: 4.5rem; color: #ffd04b; }
+        .status { position: absolute; bottom: 10px; left: 0; background: white; border-radius: 50%; color: #28a745; font-size: 14px; }
+        .folder span { display: block; margin-top: 8px; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="tool-bar">
+        <span><i class="ph ph-plus"></i> New</span> | <i class="ph ph-scissors"></i> <i class="ph ph-copy"></i> <i class="ph ph-trash"></i> | <span>Sort</span> <span>View</span>
+    </div>
+    <div class="address-bar">
+        <i class="ph ph-arrow-left"></i> <i class="ph ph-arrow-right"></i> <i class="ph ph-arrow-clockwise"></i>
+        <div class="path"><i class="ph-fill ph-cloud" style="color:var(--accent)"></i> OneDrive > Mohan - Personal > Pictures</div>
+        <div style="border:1px solid var(--border); padding:5px; border-radius:4px; font-size:12px; width:200px;">Search Pictures</div>
+    </div>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="nav-item"><i class="ph-fill ph-house"></i> Home</div>
+            <div class="nav-item active"><i class="ph-fill ph-image"></i> Pictures</div>
+            <div class="nav-item"><i class="ph-fill ph-file-text"></i> Documents</div>
+        </aside>
+        <main class="content">
+            <div class="folder"><div class="icon-box"><i class="ph-fill ph-folder"></i><i class="ph-fill ph-check-circle status"></i></div><span>Camera Roll</span></div>
+            <div class="folder"><div class="icon-box"><i class="ph-fill ph-folder"></i><i class="ph-fill ph-check-circle status"></i></div><span>chatgpt</span></div>
+            <div class="folder"><div class="icon-box"><i class="ph-fill ph-folder"></i><i class="ph-fill ph-check-circle status"></i></div><span>Screenshots</span></div>
+        </main>
+    </div>
+</body>
+</html>

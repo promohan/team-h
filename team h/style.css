@@ -1,0 +1,134 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    /* High-quality Windows 11 inspired background */
+    background: url('img/bg.jpg') no-repeat center center/cover;
+    overflow: hidden;
+}
+
+.desktop {
+    height: calc(100vh - 48px);
+    padding: 20px;
+}
+
+/* Desktop Shortcuts */
+.shortcut-container {
+    display: flex;
+    /* flex-direction: column; */
+    gap: 20px;
+}
+
+.shortcut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80px;
+    padding: 10px;
+    border-radius: 4px;
+    transition: background 0.2s;
+    cursor: default;
+}
+
+.shortcut:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.shortcut i {
+    font-size: 2.5rem;
+    color: #ffd04b; /* Folder Color */
+    margin-bottom: 5px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.shortcut span {
+    color: white;
+    font-size: 12px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    text-align: center;
+}
+
+/* Taskbar Styling */
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 1000;
+}
+
+.taskbar-inner {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.icon-wrapper {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+}
+
+.icon-wrapper:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.icon-wrapper i {
+    font-size: 1.4rem;
+    color: #333;
+}
+
+.win-logo {
+    width: 22px;
+    transition: transform 0.3s ease;
+}
+
+.start-btn:hover .win-logo {
+    transform: scale(1.1);
+}
+
+/* Indicators */
+.icon-wrapper::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    width: 6px;
+    height: 3px;
+    background: #0078d4;
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.icon-wrapper:hover::after {
+    opacity: 1;
+}
+
+/* System Tray */
+.system-tray {
+    position: absolute;
+    right: 15px;
+    font-size: 12px;
+    color: #333;
+    font-weight: 500;
+}

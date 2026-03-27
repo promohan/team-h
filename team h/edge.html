@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 11 OS - Single Page</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* --- CORE STYLES --- */
+        :root {
+            --accent: #0078d4;
+            --taskbar-bg: rgba(243, 243, 243, 0.85);
+            --win-bg: #ffffff;
+            --win-header: #f3f3f3;
+            --border: rgba(0,0,0,0.1);
+        }
+
+        body, html { 
+            margin: 0; padding: 0; height: 100vh; width: 100vw;
+            font-family: 'Segoe UI', sans-serif; overflow: hidden; 
+        }
+
+        /* --- DESKTOP ENVIRONMENT --- */
+        .desktop {
+            height: 100vh;
+            background: linear-gradient(45deg, #e0eafc, #cfdef3);
+            background-size: cover;
+            position: relative;
+            padding: 20px;
+        }
+
+        .shortcut-container {
+            display: flex; flex-direction: column; gap: 20px; width: 80px;
+        }
+
+        .shortcut {
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center; color: #333; cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .shortcut i { font-size: 44px; color: #ffca28; margin-bottom: 4px; }
+        .shortcut:hover { background: rgba(255,255,255,0.3); border-radius: 4px; }
+        .shortcut span { font-size: 12px; font-weight: 500; text-shadow: 0 1px 1px white; }
+
+        /* --- WINDOW MANAGER --- */
+        .window {
+            position: absolute; width: 900px; height: 600px;
+            background: var(--win-bg); border-radius: 8px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            display: none; flex-direction: column; 
+            overflow: hidden; border: 1px solid var(--border);
+            z-index: 10;
+        }
+
+        .window.active { display: flex; }
+
+        .win-header {
+            height: 40px; background: var(--win-header);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 15px; cursor: move; border-bottom: 1px solid var(--border);
+        }
+
+        .header-title { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        
+        .win-controls i { 
+            padding: 8px 12px; font-size: 14px; cursor: pointer; border-radius: 4px; 
+            transition: 0.2s;
+        }
+        .win-controls i:hover { background: rgba(0,0,0,0.05); }
+        .win-controls i.close:hover { background: #e81123; color: white; }
+
+        .win-body { flex: 1; overflow: auto; }
+
+        /* --- TASKBAR --- */
+        .taskbar {
+            position: fixed; bottom: 0; width: 100%; height: 48px;
+            background: var(--taskbar-bg); backdrop-filter: blur(15px);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 15px; box-sizing: border-box; border-top: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .taskbar-icons { display: flex; gap: 6px; position: absolute; left: 50%; transform: translateX(-50%); }
+        .tb-icon { 
+            padding: 6px; border-radius: 4px; cursor: pointer;
+            transition: 0.2s; display: flex; align-items: center;
+        }
+        .tb-icon img { width: 24px; height: 24px; }
+        .tb-icon:hover { background: rgba(255,255,255,0.5); }
+
+        .sys-tray { font-size: 12px; color: #333; display: flex; align-items: center; gap: 15px; }
+        .clock { text-align: right; }
+
+        /* --- APP INTERFACE STYLES (CALC & EXPLORER) --- */
+        .explorer-content { padding: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 20px; }
+        .calc-content { display: flex; flex-direction: column; height: 100%; }
+        .calc-display { flex: 1; text-align: right; font-size: 48px; padding: 20px; background: #f9f9f9; }
+        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: #eee; padding: 2px; }
+        .calc-grid button { height: 60px; border: none; background: white; font-size: 18px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="desktop">
+    <div class="shortcut-container">
+        <div class="shortcut" onclick="openApp('explorer')">
+            <i class="ph-fill ph-folder"></i>
+            <span>Pictures</span>
+        </div>
+        <div class="shortcut" onclick="openApp('calc')">
+            <i class="ph-fill ph-calculator" style="color:#0078d4"></i>
+            <span>Calculator</span>
+        </div>
+    </div>
+
+    <div id="explorer" class="window">
+        <div class="win-header">
+            <div class="header-title"><i class="ph-fill ph-folder" style="color:#ffca28"></i> File Explorer</div>
+            <div class="win-controls">
+                <i class="ph ph-minus"></i> <i class="ph ph-square"></i>
+                <i class="ph ph-x close" onclick="closeApp('explorer')"></i>
+            </div>
+        </div>
+        <div class="win-body explorer-content">
+            <div class="shortcut"><i class="ph-fill ph-folder"></i><span>Camera Roll</span></div>
+            <div class="shortcut"><i class="ph-fill ph-folder"></i><span>chatgpt</span></div>
+            <div class="shortcut"><i class="ph-fill ph-folder"></i><span>Screenshots</span></div>
+        </div>
+    </div>
+
+    <div id="calc" class="window" style="width: 320px; height: 500px;">
+        <div class="win-header">
+            <div class="header-title"><i class="ph-fill ph-calculator" style="color:#0078d4"></i> Calculator</div>
+            <div class="win-controls">
+                <i class="ph ph-x close" onclick="closeApp('calc')"></i>
+            </div>
+        </div>
+        <div class="win-body calc-content">
+            <div class="calc-display">0</div>
+            <div class="calc-grid">
+                <button>C</button><button>÷</button><button>×</button><button>⌫</button>
+                <button>7</button><button>8</button><button>9</button><button>-</button>
+                <button>4</button><button>5</button><button>6</button><button>+</button>
+                <button>1</button><button>2</button><button>3</button><button style="background:#60cdff">=</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<nav class="taskbar">
+    <div class="sys-tray" style="opacity:0">Start</div> <div class="taskbar-icons">
+        <div class="tb-icon"><i class="ph-fill ph-microsoft-logo" style="color:#0078d4; font-size:24px;"></i></div>
+        <div class="tb-icon" onclick="openApp('explorer')"><i class="ph-fill ph-folder" style="color:#ffca28; font-size:24px;"></i></div>
+        <div class="tb-icon" onclick="openApp('calc')"><i class="ph-fill ph-calculator" style="color:#0078d4; font-size:24px;"></i></div>
+    </div>
+    <div class="sys-tray">
+        <i class="ph ph-wifi-high"></i> <i class="ph ph-speaker-high"></i>
+        <div class="clock" id="clock">12:00 PM<br><span style="font-size:10px">27-03-2026</span></div>
+    </div>
+</nav>
+
+<script>
+    // --- CLOCK LOGIC ---
+    function updateClock() {
+        const now = new Date();
+        const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const date = now.toLocaleDateString('en-GB').replace(/\//g, '-');
+        document.getElementById('clock').innerHTML = `${time}<br><span style="font-size:10px">${date}</span>`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // --- WINDOW LOGIC ---
+    function openApp(id) {
+        const win = document.getElementById(id);
+        win.classList.add('active');
+        win.style.zIndex = Math.floor(Date.now() / 1000); // Bring to front
+    }
+
+    function closeApp(id) {
+        document.getElementById(id).classList.remove('active');
+    }
+
+    // --- DRAGGABLE LOGIC ---
+    document.querySelectorAll('.win-header').forEach(header => {
+        header.onmousedown = function(event) {
+            let win = header.parentElement;
+            let shiftX = event.clientX - win.getBoundingClientRect().left;
+            let shiftY = event.clientY - win.getBoundingClientRect().top;
+
+            function moveAt(pageX, pageY) {
+                win.style.left = pageX - shiftX + 'px';
+                win.style.top = pageY - shiftY + 'px';
+            }
+
+            function onMouseMove(event) { moveAt(event.pageX, event.pageY); }
+
+            document.addEventListener('mousemove', onMouseMove);
+            document.onmouseup = function() {
+                document.removeEventListener('mousemove', onMouseMove);
+                document.onmouseup = null;
+            };
+        };
+        header.ondragstart = function() { return false; };
+    });
+</script>
+
+</body>
+</html>

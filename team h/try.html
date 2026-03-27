@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>/* Window Basics */
+.window {
+    position: absolute;
+    top: 10%;
+    left: 15%;
+    width: 800px;
+    height: 500px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    border: 1px solid rgba(0,0,0,0.1);
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.window-header {
+    height: 40px;
+    background: #f3f3f3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 12px;
+    cursor: move; /* Shows the move icon */
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #333;
+}
+
+.window-controls {
+    display: flex;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.window-controls i:hover {
+    color: #ff5f56;
+    cursor: pointer;
+}
+
+.window-body {
+    flex: 1;
+    background: white;
+}
+
+.window-body iframe {
+    width: 100%;
+    height: 100%;
+}
+
+/* Open Animation */
+.window.active {
+    display: flex;
+    animation: windowAppear 0.2s ease-out;
+}
+
+@keyframes windowAppear {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}</style>
+</head>
+<body>
+    <div class="desktop">
+        <div class="shortcut-container">
+            <div class="shortcut" onclick="openWindow('explorer-win')">
+                <i class="ph-fill ph-folder"></i>
+                <span>Projects</span>
+            </div>
+            <div class="shortcut">
+                <i class="ph-fill ph-file-text"></i>
+                <span>Notes.txt</span>
+            </div>
+        </div>
+
+        <div id="explorer-win" class="window">
+            <div class="window-header" onmousedown="dragElement(this.parentElement)">
+                <div class="header-left">
+                    <i class="ph-fill ph-folder"></i>
+                    <span>File Explorer</span>
+                </div>
+                <div class="window-controls">
+                    <i class="ph ph-minus"></i>
+                    <i class="ph ph-square"></i>
+                    <i class="ph ph-x" onclick="closeWindow('explorer-win')"></i>
+                </div>
+            </div>
+            <div class="window-body">
+                <iframe src="file.html" frameborder="0"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <nav class="taskbar">
+        <div class="taskbar-inner">
+            <div class="icon-wrapper start-btn">
+                <img src="img/logo.png" alt="Windows" class="win-logo">
+            </div>
+            <div class="icon-wrapper" onclick="openWindow('explorer-win')">
+                <img src="img/logo.png" alt="Explorer" class="win-logo">
+            </div>
+            </div>
+
+        <div class="system-tray">
+            <span id="clock">12:00 PM</span>
+        </div>
+    </nav>
+
+    <script src="">
+        // 1. Clock Logic
+function updateClock() {
+    const now = new Date();
+    const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('clock').textContent = timeString;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// 2. Window Toggle Logic
+function openWindow(id) {
+    const win = document.getElementById(id);
+    win.classList.add('active');
+    // Bring to front
+    win.style.zIndex = "100";
+}
+
+function closeWindow(id) {
+    document.getElementById(id).classList.remove('active');
+}
+
+// 3. Draggable Window Logic
+function dragElement(elmnt) {
+    let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+    elmnt.onmousedown = dragMouseDown;
+
+    function dragMouseDown(e) {
+        e.preventDefault();
+        pos3 = e.clientX;
+        pos4 = e.clientY;
+        document.onmouseup = closeDragElement;
+        document.onmousemove = elementDrag;
+        // Bring focused window to top
+        elmnt.style.zIndex = "101";
+    }
+
+    function elementDrag(e) {
+        e.preventDefault();
+        pos1 = pos3 - e.clientX;
+        pos2 = pos4 - e.clientY;
+        pos3 = e.clientX;
+        pos4 = e.clientY;
+        elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+        elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+    }
+
+    function closeDragElement() {
+        document.onmouseup = null;
+        document.onmousemove = null;
+    }
+}
+    </script>
+</body>

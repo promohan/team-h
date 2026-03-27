@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Untitled - Notepad</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #ffffff; margin: 0; font-family: 'Segoe UI', sans-serif; height: 100vh; display: flex; flex-direction: column; }
+        .menu-bar { display: flex; padding: 5px 15px; font-size: 12px; gap: 15px; color: #333; border-bottom: 1px solid #eee; }
+        .tool-bar { display: flex; align-items: center; padding: 10px 15px; gap: 20px; color: #555; border-bottom: 1px solid #eee; }
+        .tool-bar i { cursor: pointer; }
+        textarea { flex: 1; border: none; outline: none; padding: 20px; font-size: 14px; font-family: 'Consolas', monospace; resize: none; line-height: 1.5; color: #1b1b1b; }
+        .status-bar { background-color: #f3f3f3; padding: 5px 20px; font-size: 11px; color: #666; display: flex; justify-content: flex-end; gap: 20px; border-top: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <div class="menu-bar">
+        <span>File</span><span>Edit</span><span>View</span>
+    </div>
+    <div class="tool-bar">
+        <span>H1 <i class="fa-solid fa-chevron-down"></i></span>
+        <i class="fa-solid fa-list-ul"></i>
+        <i class="fa-solid fa-bold"></i>
+        <i class="fa-solid fa-italic"></i>
+        <i class="fa-solid fa-strikethrough"></i>
+        <i class="fa-solid fa-link"></i>
+    </div>
+    <textarea placeholder="Type here..."></textarea>
+    <div class="status-bar">
+        <span>Ln 1, Col 1</span>
+        <span>100%</span>
+        <span>Windows (CRLF)</span>
+        <span>UTF-8</span>
+    </div>
+</body>
+</html>

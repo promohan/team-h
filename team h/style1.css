@@ -1,0 +1,94 @@
+:root {
+    --bg-main: #f3f3f3;
+    --bg-secondary: #f9f9f9;
+    --btn-num: #ffffff;
+    --btn-hover: #eaeaea;
+    --accent-blue: #60cdff;
+    --text-main: #1b1b1b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(45deg, #e2e2e2, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calc-window {
+    width: 320px;
+    background: rgba(243, 243, 243, 0.8);
+    backdrop-filter: blur(30px) saturate(150%);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header */
+.header {
+    padding: 15px 15px 5px;
+    color: var(--text-main);
+}
+.header-left { display: flex; align-items: center; gap: 15px; }
+.title { font-weight: 600; font-size: 14px; }
+.menu-icon { font-size: 18px; cursor: pointer; }
+
+/* Display */
+.display {
+    padding: 20px 15px;
+    text-align: right;
+    min-height: 140px;
+}
+.history-line { font-size: 14px; color: #666; min-height: 20px; }
+.main-number { font-size: 48px; font-weight: 600; color: var(--text-main); }
+
+/* Memory Bar */
+.memory-bar {
+    display: flex;
+    justify-content: space-around;
+    padding: 5px 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: #444;
+}
+
+/* Keypad Grid */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: rgba(0, 0, 0, 0.05); /* Gap line color */
+    padding: 2px;
+}
+
+.btn {
+    height: 48px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    transition: background 0.1s;
+    cursor: pointer;
+}
+
+.number { background: var(--btn-num); font-weight: 600; }
+.secondary { background: var(--bg-secondary); }
+
+.btn:hover { background: var(--btn-hover); }
+.btn:active { transform: scale(0.98); opacity: 0.8; }
+
+.equal-btn {
+    background: var(--accent-blue) !important;
+    color: #000;
+    font-size: 20px;
+}
+.equal-btn:hover { filter: brightness(0.95); }
